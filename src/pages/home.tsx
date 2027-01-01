@@ -5,7 +5,7 @@ import Hero3D, { DESK, MOB } from "@/components/Hero3D";
 import { IMac, IPhone } from "@/components/Devices";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Label, Tilt } from "@/components/Ui";
+import { Label, Tilt, Reveal } from "@/components/Ui";
 import { ICONS } from "@/components/icons";
 import { SERVICES, BUNDLES, PROCESS, waLink } from "@/data/site";
 import { FaArrowRight, FaWhatsapp, FaCheck } from "react-icons/fa";
@@ -26,7 +26,7 @@ function ScrollDevices() {
           <p className="mt-6 text-3xl font-extrabold">Rs. 50,000 <span className="text-sm font-normal text-white/50">final price</span></p>
           <Link href="/pricing" className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#d2c1b7] text-[#0a1a26] font-semibold hover:bg-white transition-colors">See all prices <FaArrowRight size={12} /></Link>
         </div>
-        <div ref={ref} className="scene3d relative max-w-[560px] w-full mx-auto aspect-[1/.9]">
+        <div ref={ref} className="hidden lg:block scene3d relative max-w-[560px] w-full mx-auto aspect-[1/.9]">
           <motion.div className="preserve3d absolute inset-0" style={{ rotateY: ry, rotateX: rx, y }}>
             <div className="preserve3d absolute left-0 top-[6%] w-[80%]" style={{ transform: "translateZ(0)" }}><IMac images={DESK} /></div>
             <div className="preserve3d absolute right-[5%] bottom-[2%] w-[24%]" style={{ transform: "translateZ(90px)" }}><IPhone images={MOB} /></div>
@@ -59,7 +59,7 @@ export default function Home() {
                 <Link href="/pricing" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/25 text-white font-medium hover:bg-white/10 transition-colors">See pricing <FaArrowRight size={12} /></Link>
               </div>
             </motion.div>
-            <Hero3D />
+            <div className="hidden md:block"><Hero3D /></div>
           </div>
         </section>
 
@@ -68,23 +68,21 @@ export default function Home() {
         {/* SERVICES (white) */}
         <section className="bg-white text-[#0a1a26] py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-12">
+            <Reveal className="text-center max-w-2xl mx-auto mb-12"><div>
               <Label dark>Everything in one place</Label>
               <h2 className="text-3xl sm:text-4xl">From idea to launch, A to Z</h2>
               <p className="mt-3 text-[#446882]">Starting a business or growing one? We handle the whole digital side.</p>
-            </div>
+            </div></Reveal>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {SERVICES.map((s, i) => { const I = ICONS[s.icon]; return (
-                <motion.div key={s.id} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .05 }}>
-                  <Tilt className="h-full">
+                  <Tilt key={s.id} className="h-full">
                     <Link href="/services" className="block h-full rounded-2xl p-6 bg-gradient-to-br from-white to-[#f3ede9] border border-[#1c3c53]/10 shadow-[0_10px_30px_-12px_rgba(28,60,83,.25)] hover:shadow-[0_20px_40px_-12px_rgba(28,60,83,.35)] transition-shadow">
                       <div className="w-12 h-12 rounded-xl bg-[#1c3c53] text-[#d2c1b7] flex items-center justify-center mb-5"><I size={20} /></div>
                       <h3 className="text-lg mb-2">{s.title}</h3>
                       <p className="text-sm text-[#446882] leading-relaxed">{s.desc}</p>
                       <p className="mt-4 text-sm font-semibold text-[#234c6a]">From {s.from}</p>
                     </Link>
-                  </Tilt>
-                </motion.div>); })}
+                  </Tilt>); })}
             </div>
           </div>
         </section>
@@ -92,14 +90,13 @@ export default function Home() {
         {/* PROCESS */}
         <section className="py-20 relative">
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-12"><Label>How it works</Label><h2 className="text-3xl sm:text-4xl">Simple and clear, six steps</h2></div>
+            <Reveal className="text-center max-w-2xl mx-auto mb-12"><div><Label>How it works</Label><h2 className="text-3xl sm:text-4xl">Simple and clear, six steps</h2></div></Reveal>
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {PROCESS.map((p, i) => (
-                <motion.div key={p.n} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .06 }}
-                  className="glass rounded-2xl p-6">
+                <Reveal key={p.n}><div className="glass rounded-2xl p-6 h-full">
                   <span className="text-4xl font-extrabold text-[#d2c1b7]/40">{p.n}</span>
                   <h3 className="text-xl mt-2 mb-1">{p.t}</h3><p className="text-sm text-white/60">{p.d}</p>
-                </motion.div>))}
+                </div></Reveal>))}
             </div>
           </div>
         </section>
@@ -107,10 +104,10 @@ export default function Home() {
         {/* BUNDLES (white) */}
         <section className="bg-[#f3ede9] text-[#0a1a26] py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="text-center max-w-2xl mx-auto mb-12">
+            <Reveal className="text-center max-w-2xl mx-auto mb-12"><div>
               <Label dark>Simple pricing</Label>
               <h2 className="text-3xl sm:text-4xl">Three packages. Fixed prices.</h2>
-            </div>
+            </div></Reveal>
             <div className="grid md:grid-cols-3 gap-5 items-stretch">
               {BUNDLES.map(p => (
                 <Tilt key={p.id} max={5}>

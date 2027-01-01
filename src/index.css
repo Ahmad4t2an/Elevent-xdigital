@@ -395,3 +395,4 @@
 .bob{animation:bob 5s ease-in-out infinite}
 .bob2{animation:bob 6.5s ease-in-out infinite reverse}
 @media (prefers-reduced-motion:reduce){.cube,.ring,.ring2,.bob,.bob2{animation:none}}
+html,body{overflow-x:hidden}

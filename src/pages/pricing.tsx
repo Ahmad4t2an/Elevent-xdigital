@@ -2,7 +2,7 @@ import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
-import { Tilt } from "@/components/Ui";
+import { Tilt, Reveal } from "@/components/Ui";
 import { SERVICES, BUNDLES, PLANS, waLink } from "@/data/site";
 import { ICONS } from "@/components/icons";
 import { FaCheck, FaWhatsapp, FaTag, FaMobileAlt, FaCashRegister, FaCheckCircle, FaCode, FaRocket } from "react-icons/fa";
@@ -43,7 +43,7 @@ export default function Pricing() {
         {/* OTHER SERVICES */}
         <section className="bg-white text-[#0a1a26] py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl sm:text-3xl text-center mb-8">Other services</h2>
+            <Reveal><h2 className="text-2xl sm:text-3xl text-center mb-8">Other services</h2></Reveal>
             <div className="flex flex-wrap justify-center gap-2 mb-8">
               {OTHER.map(s => { const I = ICONS[s.icon]; return (
                 <button key={s.id} onClick={() => setTab(s.id)}

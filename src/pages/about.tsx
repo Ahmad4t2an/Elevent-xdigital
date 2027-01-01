@@ -1,7 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHead from "@/components/PageHead";
-import { Tilt } from "@/components/Ui";
+import { Tilt, Reveal } from "@/components/Ui";
 import { FaRocket, FaEye, FaTag, FaBolt, FaCheckCircle, FaHeadset } from "react-icons/fa";
 
 const reasons = [
@@ -34,7 +34,7 @@ export default function About() {
         </section>
         <section className="py-16">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl sm:text-3xl text-center mb-10">Why choose us</h2>
+            <Reveal><h2 className="text-2xl sm:text-3xl text-center mb-10">Why choose us</h2></Reveal>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {reasons.map(({ I, t, d }) => (
                 <Tilt key={t}><div className="glass rounded-2xl p-6 text-center h-full">
