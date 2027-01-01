@@ -47,7 +47,7 @@ export default function Home() {
           <div className="absolute inset-0 grid-bg" />
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
             <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
-              <Label>Digital agency · Islamabad</Label>
+              <Label>Digital agency · Bahawalpur</Label>
               <h1 className="text-4xl sm:text-6xl leading-[1.05]">
                 Your business,<br /><span className="text-[#d2c1b7]">built online.</span>
               </h1>

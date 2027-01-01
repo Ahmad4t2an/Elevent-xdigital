@@ -4,7 +4,7 @@ export const SITE = {
   tagline: "Websites, mobile apps, design and marketing — from idea to launch.",
   whatsapp: "923414498408", // digits only, with country code
   email: "elevatexdigital.co@gmail.com",
-  location: "Gulberg Greens, Islamabad, Pakistan",
+  location: "DHA Bahawalpur, Pakistan",
 };
 export const waLink = (msg = "Hello ElevateX Digital, I would like to discuss a project.") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(msg)}`;

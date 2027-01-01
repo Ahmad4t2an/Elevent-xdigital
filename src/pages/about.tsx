@@ -21,7 +21,7 @@ export default function About() {
           <div className="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center">
             <div>
               <h2 className="text-2xl sm:text-3xl mb-4">Meet <span className="text-[#446882]">Ahmad Ali</span></h2>
-              <p className="text-[#446882] leading-relaxed mb-4">Based in Gulberg Greens, Islamabad, Ahmad Ali is a digital marketing specialist and web developer. He founded ElevateX Digital to help businesses do well online, from a first logo to a full website, mobile app and business software.</p>
+              <p className="text-[#446882] leading-relaxed mb-4">Based in DHA Bahawalpur, Ahmad Ali is a digital marketing specialist and web developer. He founded ElevateX Digital to help businesses do well online, from a first logo to a full website, mobile app and business software.</p>
               <p className="text-[#446882] leading-relaxed">You talk directly with the person who builds your project. No middlemen, no confusion.</p>
             </div>
             <div className="space-y-4">
