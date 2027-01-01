@@ -26,7 +26,7 @@ function ScrollDevices() {
           <p className="mt-6 text-3xl font-extrabold">Rs. 50,000 <span className="text-sm font-normal text-white/50">final price</span></p>
           <Link href="/pricing" className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#d2c1b7] text-[#0a1a26] font-semibold hover:bg-white transition-colors">See all prices <FaArrowRight size={12} /></Link>
         </div>
-        <div ref={ref} className="hidden lg:block scene3d relative max-w-[560px] w-full mx-auto aspect-[1/.9]">
+        <div ref={ref} className="scene3d relative max-w-[560px] w-full mx-auto aspect-[1/.9]">
           <motion.div className="preserve3d absolute inset-0" style={{ rotateY: ry, rotateX: rx, y }}>
             <div className="preserve3d absolute left-0 top-[6%] w-[80%]" style={{ transform: "translateZ(0)" }}><IMac images={DESK} /></div>
             <div className="preserve3d absolute right-[5%] bottom-[2%] w-[24%]" style={{ transform: "translateZ(90px)" }}><IPhone images={MOB} /></div>
@@ -59,7 +59,7 @@ export default function Home() {
                 <Link href="/pricing" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/25 text-white font-medium hover:bg-white/10 transition-colors">See pricing <FaArrowRight size={12} /></Link>
               </div>
             </motion.div>
-            <div className="hidden md:block"><Hero3D /></div>
+            <Hero3D />
           </div>
         </section>
 
