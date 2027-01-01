@@ -106,9 +106,9 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 0 0% 4%;
-  --foreground: 0 0% 98%;
-  --border: 0 0% 15%;
+  --background: 205 58% 9%;
+  --foreground: 30 30% 97%;
+  --border: 205 35% 22%;
   --card: 0 0% 7%;
   --card-foreground: 0 0% 98%;
   --card-border: 0 0% 15%;
@@ -123,8 +123,8 @@
   --popover: 0 0% 7%;
   --popover-foreground: 0 0% 98%;
   --popover-border: 0 0% 15%;
-  --primary: 220 100% 50%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 22 22% 77%;
+  --primary-foreground: 205 58% 9%;
   --secondary: 0 0% 12%;
   --secondary-foreground: 0 0% 90%;
   --muted: 0 0% 10%;
@@ -197,9 +197,9 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 0 0% 4%;
-  --foreground: 0 0% 98%;
-  --border: 0 0% 15%;
+  --background: 205 58% 9%;
+  --foreground: 30 30% 97%;
+  --border: 205 35% 22%;
   --card: 0 0% 7%;
   --card-foreground: 0 0% 98%;
   --card-border: 0 0% 15%;
@@ -214,8 +214,8 @@
   --popover: 0 0% 7%;
   --popover-foreground: 0 0% 98%;
   --popover-border: 0 0% 15%;
-  --primary: 220 100% 50%;
-  --primary-foreground: 0 0% 100%;
+  --primary: 22 22% 77%;
+  --primary-foreground: 205 58% 9%;
   --secondary: 0 0% 12%;
   --secondary-foreground: 0 0% 90%;
   --muted: 0 0% 10%;
@@ -254,8 +254,9 @@
   }
 
   h1, h2, h3 {
-    font-family: 'Orbitron', sans-serif;
-    letter-spacing: -0.01em;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -370,3 +371,16 @@
     inset: -1px;
   }
 }
+
+
+/* ── New theme helpers ─────────────────────────────── */
+:root{ --ink:#0a1a26; --navy:#1c3c53; --navy2:#234c6a; --steel:#446882; --sand:#d2c1b7; }
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(210,193,183,.16);backdrop-filter:blur(14px)}
+.scene3d{perspective:1400px;transform-style:preserve-3d}
+.preserve3d{transform-style:preserve-3d}
+.float-a{animation:floatA 6s ease-in-out infinite}
+.float-b{animation:floatB 7.5s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateZ(90px) translateY(0)}50%{transform:translateZ(90px) translateY(-14px)}}
+@keyframes floatB{0%,100%{transform:translateZ(140px) translateY(0)}50%{transform:translateZ(140px) translateY(12px)}}
+.grid-bg{background-image:linear-gradient(rgba(210,193,183,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(210,193,183,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
+@media (prefers-reduced-motion:reduce){.float-a,.float-b{animation:none}}

@@ -287,7 +287,7 @@ function SwipeableImageRow({ images, onImageClick }: {
               // only open lightbox if wasn't a drag
               if (dragDistance.current < 6) onImageClick(i);
             }}
-            className="flex-shrink-0 rounded-xl overflow-hidden cursor-pointer border border-white/10 hover:border-[#0066ff]/50 group transition-all duration-200"
+            className="flex-shrink-0 rounded-xl overflow-hidden cursor-pointer border border-white/10 hover:border-[#d2c1b7]/50 group transition-all duration-200"
             style={{ width: 180, height: 180 }}
           >
             <img
@@ -307,9 +307,9 @@ function SwipeableImageRow({ images, onImageClick }: {
 function SectionHeading({ label, title, accent }: { label: string; title: string; accent: string }) {
   return (
     <div className="mb-10">
-      <span className="text-[#0066ff] text-xs font-bold uppercase tracking-widest">{label}</span>
+      <span className="text-[#d2c1b7] text-xs font-bold uppercase tracking-widest">{label}</span>
       <h2 className="text-3xl md:text-4xl font-bold text-white mt-1">
-        {title} <span className="text-[#0066ff]">{accent}</span>
+        {title} <span className="text-[#d2c1b7]">{accent}</span>
       </h2>
     </div>
   );
@@ -349,12 +349,12 @@ export default function Portfolio() {
           <div className="absolute inset-0 bg-black/78" />
           <div className="relative z-10 text-center px-4">
             <motion.p initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }}
-              className="text-[#0066ff] text-xs font-bold tracking-widest uppercase mb-3">
+              className="text-[#d2c1b7] text-xs font-bold tracking-widest uppercase mb-3">
               Our Portfolio
             </motion.p>
             <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }} className="text-4xl md:text-6xl font-extrabold mb-4">
-              Our <span className="text-[#0066ff]">Work</span>
+              Our <span className="text-[#d2c1b7]">Work</span>
             </motion.h1>
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }}
               className="text-white/60 text-lg max-w-xl mx-auto">
@@ -370,8 +370,8 @@ export default function Portfolio() {
               <button key={f} onClick={() => setActiveFilter(f)}
                 className={`px-5 py-2 rounded-full text-sm font-semibold border transition-all duration-200
                   ${activeFilter === f
-                    ? "bg-[#0066ff] border-[#0066ff] text-white"
-                    : "border-white/20 text-white/60 hover:border-[#0066ff] hover:text-white"}`}>
+                    ? "bg-[#d2c1b7] border-[#d2c1b7] text-white"
+                    : "border-white/20 text-white/60 hover:border-[#d2c1b7] hover:text-white"}`}>
                 {f}
               </button>
             ))}
@@ -389,19 +389,19 @@ export default function Portfolio() {
                   <motion.div key={project.id}
                     initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }} transition={{ delay: i * 0.08, duration: 0.4 }}
-                    className="group relative rounded-2xl overflow-hidden border border-white/10 hover:border-[#0066ff]/40 transition-all duration-300 bg-white/3"
+                    className="group relative rounded-2xl overflow-hidden border border-white/10 hover:border-[#d2c1b7]/40 transition-all duration-300 bg-white/3"
                     style={{ aspectRatio: "16/9" }}>
                     <img src={project.image} alt={project.title}
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/10" />
                     <div className="absolute top-3 left-3">
-                      <span className="px-2.5 py-0.5 bg-[#0066ff] text-white text-xs font-bold rounded-full">{project.tag}</span>
+                      <span className="px-2.5 py-0.5 bg-[#d2c1b7] text-white text-xs font-bold rounded-full">{project.tag}</span>
                     </div>
                     <div className="absolute bottom-0 left-0 right-0 p-5">
                       <h3 className="text-xl font-bold text-white mb-1">{project.title}</h3>
                       <p className="text-white/55 text-sm mb-4 line-clamp-2">{project.desc}</p>
                       <a href={project.link} target="_blank" rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2 bg-[#0066ff] text-white text-sm font-semibold rounded-lg hover:bg-[#0052cc] transition-all duration-200">
+                        className="inline-flex items-center gap-2 px-5 py-2 bg-[#d2c1b7] text-white text-sm font-semibold rounded-lg hover:bg-[#0052cc] transition-all duration-200">
                         <FaExternalLinkAlt size={11} /> View Live Site
                       </a>
                     </div>
@@ -425,18 +425,18 @@ export default function Portfolio() {
                         initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.08 }}
                         onClick={() => setActiveCategory(cat.id)}
-                        className="group relative rounded-2xl overflow-hidden border border-white/10 hover:border-[#0066ff]/50 cursor-pointer transition-all duration-300"
+                        className="group relative rounded-2xl overflow-hidden border border-white/10 hover:border-[#d2c1b7]/50 cursor-pointer transition-all duration-300"
                         style={{ aspectRatio: "4/3" }}>
                         <img src={categoryImages[cat.id]?.[0]} alt={cat.name} loading="lazy"
                           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
                         <div className="absolute bottom-4 left-4 right-4">
-                          <p className="text-[#0066ff] text-xs font-semibold uppercase tracking-wider mb-1">{cat.desc}</p>
+                          <p className="text-[#d2c1b7] text-xs font-semibold uppercase tracking-wider mb-1">{cat.desc}</p>
                           <h3 className="text-white text-xl font-bold">{cat.name}</h3>
                           <p className="text-white/50 text-xs mt-1">{categoryImages[cat.id]?.length} images</p>
                         </div>
                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/40">
-                          <span className="px-5 py-2 bg-[#0066ff] text-white text-sm font-bold rounded-full">View Gallery</span>
+                          <span className="px-5 py-2 bg-[#d2c1b7] text-white text-sm font-bold rounded-full">View Gallery</span>
                         </div>
                       </motion.div>
                     ))}
@@ -472,7 +472,7 @@ export default function Portfolio() {
                           initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: i * 0.02 }}
                           onClick={() => setLightboxIdx(i)}
-                          className="relative rounded-xl overflow-hidden cursor-pointer group border border-white/10 hover:border-[#0066ff]/50"
+                          className="relative rounded-xl overflow-hidden cursor-pointer group border border-white/10 hover:border-[#d2c1b7]/50"
                           style={{ aspectRatio: "1/1" }}>
                           <img src={img} alt="" loading="lazy"
                             className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-110" />
@@ -500,7 +500,7 @@ export default function Portfolio() {
                   >
                     {/* Tag badge */}
                     <div className="absolute top-3 left-3 z-10">
-                      <span className="px-2.5 py-0.5 bg-[#0066ff] text-white text-xs font-bold rounded-full">
+                      <span className="px-2.5 py-0.5 bg-[#d2c1b7] text-white text-xs font-bold rounded-full">
                         {vid.tag}
                       </span>
                     </div>

@@ -89,7 +89,7 @@ Sent from elevatexdigital.co`
   }) => (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-medium text-white/80">
-        {label}{required && <span className="text-[#0066ff] ml-0.5">*</span>}
+        {label}{required && <span className="text-[#d2c1b7] ml-0.5">*</span>}
       </label>
       {children}
       {error && <p className="text-red-400 text-xs">{error}</p>}
@@ -97,7 +97,7 @@ Sent from elevatexdigital.co`
   );
 
   const inputCls = (err?: string) =>
-    `w-full px-4 py-2.5 rounded-lg bg-white/5 border ${err ? "border-red-500/60" : "border-white/12"} text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#0066ff]/70 focus:bg-white/8 transition-all duration-200`;
+    `w-full px-4 py-2.5 rounded-lg bg-white/5 border ${err ? "border-red-500/60" : "border-white/12"} text-white placeholder-white/25 text-sm focus:outline-none focus:border-[#d2c1b7]/70 focus:bg-white/8 transition-all duration-200`;
 
   return (
     <motion.div
@@ -113,13 +113,13 @@ Sent from elevatexdigital.co`
         exit={{ opacity: 0, y: 40, scale: 0.96 }}
         transition={{ duration: 0.28, ease: "easeOut" }}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl bg-[#0d0d0d] border border-white/10 rounded-2xl shadow-[0_0_60px_rgba(0,102,255,0.15)] overflow-hidden"
+        className="relative w-full max-w-xl bg-[#0d0d0d] border border-white/10 rounded-2xl shadow-[0_0_60px_rgba(210,193,183,0.15)] overflow-hidden"
         style={{ maxHeight: "90vh", overflowY: "auto" }}
       >
         {/* Header */}
         <div className="sticky top-0 z-10 bg-[#0d0d0d] border-b border-white/8 px-6 py-4 flex items-center justify-between">
           <div>
-            <p className="text-[#0066ff] text-xs font-bold tracking-widest uppercase">Get a Quote</p>
+            <p className="text-[#d2c1b7] text-xs font-bold tracking-widest uppercase">Get a Quote</p>
             <h2 className="text-white font-bold text-lg leading-tight">{service}</h2>
           </div>
           <button
@@ -220,7 +220,7 @@ Sent from elevatexdigital.co`
 
               <button
                 type="submit"
-                className="mt-1 w-full py-3 rounded-xl bg-[#0066ff] hover:bg-[#0052cc] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_0_20px_rgba(0,102,255,0.35)] hover:shadow-[0_0_28px_rgba(0,102,255,0.55)]"
+                className="mt-1 w-full py-3 rounded-xl bg-[#d2c1b7] hover:bg-[#0052cc] text-white font-bold text-sm flex items-center justify-center gap-2 transition-all duration-200 shadow-[0_0_20px_rgba(210,193,183,0.35)] hover:shadow-[0_0_28px_rgba(210,193,183,0.55)]"
               >
                 <FaPaperPlane size={13} /> Submit Quote Request
               </button>
@@ -241,7 +241,7 @@ Sent from elevatexdigital.co`
               </p>
               <button
                 onClick={onClose}
-                className="mt-2 px-6 py-2.5 rounded-xl bg-[#0066ff] text-white font-semibold text-sm hover:bg-[#0052cc] transition-colors"
+                className="mt-2 px-6 py-2.5 rounded-xl bg-[#d2c1b7] text-white font-semibold text-sm hover:bg-[#0052cc] transition-colors"
               >
                 Close
               </button>
