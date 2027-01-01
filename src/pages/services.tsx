@@ -7,7 +7,7 @@ import QuoteModal from "@/components/QuoteModal";
 import { Tilt } from "@/components/Ui";
 import { ICONS } from "@/components/icons";
 import { SERVICES } from "@/data/site";
-import { FaCheck } from "react-icons/fa";
+import { FaCheck, FaCode, FaMobileAlt, FaPaintBrush, FaHashtag, FaVideo, FaSearch } from "react-icons/fa";
 
 export default function Services() {
   const [quote, setQuote] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export default function Services() {
       <Navbar />
       <AnimatePresence>{quote && <QuoteModal service={quote} onClose={() => setQuote(null)} />}</AnimatePresence>
       <main className="flex-1">
-        <PageHead label="Services" title="What we do" sub="Everything your business needs online, with clear starting prices." />
+        <PageHead label="Services" title="What we do" sub="Everything your business needs online, with clear starting prices." icons={[FaCode, FaMobileAlt, FaPaintBrush, FaHashtag, FaVideo, FaSearch]} />
         <section className="bg-white text-[#0a1a26] py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-6">
             {SERVICES.map(s => { const I = ICONS[s.icon]; return (

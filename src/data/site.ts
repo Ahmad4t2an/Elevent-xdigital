@@ -27,14 +27,14 @@ export const SERVICES: Service[] = [
     from: "Rs. 35,000",
     packs: [
       { label: "Android App", price: "Rs. 35,000 – 60,000" },
-      { label: "Android + iPhone App", price: "Rs. 60,000 – 1,00,000" } ],
+      { label: "Android + iPhone App", price: "Rs. 60,000 – 100,000" } ],
     features: ["Clean, simple screens", "Login and notifications", "Admin panel to manage data", "Publishing help", "Bug-fix support after launch"] },
   { id: "software", title: "POS and Business Software", icon: "pos",
     desc: "Billing, stock and customer records for shops, with a mobile app to watch your business from anywhere.",
     from: "Rs. 60,000",
     packs: [
       { label: "POS Basic + Mobile App", price: "Rs. 60,000" },
-      { label: "POS Pro + Mobile App", price: "Rs. 1,00,000 (never above)" } ],
+      { label: "POS Pro + Mobile App", price: "Rs. 100,000 (never above)" } ],
     features: ["Billing and invoices", "Stock and supplier records", "Customer ledger (khata)", "Daily automatic data backup", "Lifetime access and warranty"] },
   { id: "design", title: "Graphic Design", icon: "design",
     desc: "Logos, posts, flyers, banners and packaging that make your business look serious.",
@@ -85,7 +85,7 @@ export const BUNDLES: Bundle[] = [
     items: ["Mobile-friendly design", "Contact form and WhatsApp button", "SEO-ready structure", "Hosting setup help", "1 month free support"] },
   { id: "webapp", name: "Website + Mobile App", price: "Rs. 50,000", note: "Final price", tag: "Most popular",
     items: ["Business website, up to 6 pages", "Mobile app connected to your website", "Lifetime access to the mobile app", "Website changes and revisions for life", "Hosting setup and WhatsApp support"] },
-  { id: "pos", name: "POS + Mobile App", price: "Rs. 1,00,000", note: "Final price, never above this",
+  { id: "pos", name: "POS + Mobile App", price: "Rs. 100,000", note: "Final price, never above this",
     items: ["POS software for your shop PC", "Mobile app to watch sales and stock", "Data saved every day with automatic backup", "One payment, lifetime access", "Lifetime warranty: any issue fixed at no extra cost"] },
 ];
 

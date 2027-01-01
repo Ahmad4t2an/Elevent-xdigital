@@ -16,7 +16,7 @@ export default function Contact() {
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <PageHead label="Contact" title="Let's talk about your project" sub="The fastest way is WhatsApp. Or fill the form and it opens WhatsApp with your message ready." />
+        <PageHead label="Contact" title="Let's talk about your project" sub="The fastest way is WhatsApp. Or fill the form and it opens WhatsApp with your message ready." icons={[FaWhatsapp, FaEnvelope, FaMapMarkerAlt, FaWhatsapp, FaEnvelope, FaMapMarkerAlt]} />
         <section className="pb-20">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-5 gap-8">
             <div className="md:col-span-2 space-y-4">

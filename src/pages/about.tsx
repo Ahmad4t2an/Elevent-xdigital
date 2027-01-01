@@ -16,7 +16,7 @@ export default function About() {
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <PageHead label="About" title="The mind behind ElevateX" sub="Small team, direct contact, work that is done properly." />
+        <PageHead label="About" title="The mind behind ElevateX" sub="Small team, direct contact, work that is done properly." icons={[FaRocket, FaEye, FaBolt, FaCheckCircle, FaHeadset, FaTag]} />
         <section className="bg-white text-[#0a1a26] py-16">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center">
             <div>

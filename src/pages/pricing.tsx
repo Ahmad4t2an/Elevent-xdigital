@@ -5,7 +5,7 @@ import PageHead from "@/components/PageHead";
 import { Tilt } from "@/components/Ui";
 import { SERVICES, BUNDLES, PLANS, waLink } from "@/data/site";
 import { ICONS } from "@/components/icons";
-import { FaCheck, FaWhatsapp } from "react-icons/fa";
+import { FaCheck, FaWhatsapp, FaTag, FaMobileAlt, FaCashRegister, FaCheckCircle, FaCode, FaRocket } from "react-icons/fa";
 
 const OTHER = SERVICES.filter(s => !["web", "software"].includes(s.id));
 
@@ -16,7 +16,7 @@ export default function Pricing() {
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       <Navbar />
       <main className="flex-1">
-        <PageHead label="Pricing" title="Simple, fair prices" sub="Three main packages with fixed prices. Other services are listed below." />
+        <PageHead label="Pricing" title="Simple, fair prices" sub="Three main packages with fixed prices. Other services are listed below." icons={[FaTag, FaMobileAlt, FaCashRegister, FaCheckCircle, FaCode, FaRocket]} />
 
         {/* MAIN PACKAGES */}
         <section className="pb-20 -mt-2">

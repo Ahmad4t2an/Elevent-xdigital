@@ -383,3 +383,15 @@
 @keyframes floatB{0%,100%{transform:translateZ(130px) translateY(0)}50%{transform:translateZ(130px) translateY(12px)}}
 .grid-bg{background-image:linear-gradient(rgba(210,193,183,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(210,193,183,.06) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%)}
 @media (prefers-reduced-motion:reduce){.float-a,.float-b{animation:none}}
+
+/* ── Page scene animations ── */
+@keyframes spinCube{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@keyframes spinRing{from{transform:rotateX(72deg) rotateZ(0)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes spinRing2{from{transform:rotateX(72deg) rotateY(24deg) rotateZ(360deg)}to{transform:rotateX(72deg) rotateY(24deg) rotateZ(0)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -16px}}
+.cube{animation:spinCube 16s linear infinite}
+.ring{animation:spinRing 14s linear infinite}
+.ring2{animation:spinRing2 20s linear infinite}
+.bob{animation:bob 5s ease-in-out infinite}
+.bob2{animation:bob 6.5s ease-in-out infinite reverse}
+@media (prefers-reduced-motion:reduce){.cube,.ring,.ring2,.bob,.bob2{animation:none}}

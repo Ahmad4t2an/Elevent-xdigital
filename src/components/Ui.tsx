@@ -12,7 +12,8 @@ export function Tilt({ children, className = "", max = 10 }: { children: React.R
   const rx = useSpring(useTransform(y, [-.5, .5], [max, -max]), { stiffness: 200, damping: 18 });
   const ry = useSpring(useTransform(x, [-.5, .5], [-max, max]), { stiffness: 200, damping: 18 });
   return (
-    <motion.div ref={ref} className={className} style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+    <motion.div ref={ref} className={className} initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: .5 }}
+      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       onMouseMove={e => { const r = ref.current!.getBoundingClientRect(); x.set((e.clientX - r.left) / r.width - .5); y.set((e.clientY - r.top) / r.height - .5); }}
       onMouseLeave={() => { x.set(0); y.set(0); }}>
       {children}

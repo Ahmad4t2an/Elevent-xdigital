@@ -19,10 +19,10 @@ function ScrollDevices() {
   return (
     <section className="py-20 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
-        <div>
+        <div className="text-center lg:text-left">
           <Label>Website + Mobile App</Label>
           <h2 className="text-3xl sm:text-4xl leading-tight">One website.<br /><span className="text-[#d2c1b7]">One app in your customer's pocket.</span></h2>
-          <p className="mt-5 text-white/65 max-w-md leading-relaxed">We build your website and connect a mobile app to it. Changes you make show up in both. Lifetime app access and website revisions are included.</p>
+          <p className="mt-5 text-white/65 max-w-md mx-auto lg:mx-0 leading-relaxed">We build your website and connect a mobile app to it. Changes you make show up in both. Lifetime app access and website revisions are included.</p>
           <p className="mt-6 text-3xl font-extrabold">Rs. 50,000 <span className="text-sm font-normal text-white/50">final price</span></p>
           <Link href="/pricing" className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#d2c1b7] text-[#0a1a26] font-semibold hover:bg-white transition-colors">See all prices <FaArrowRight size={12} /></Link>
         </div>
@@ -43,18 +43,18 @@ export default function Home() {
       <Navbar />
       <main className="flex-1">
         {/* HERO */}
-        <section className="relative overflow-hidden -mt-16 pt-28 pb-16 sm:pt-36 sm:pb-24">
+        <section className="relative overflow-hidden -mt-16 pt-24 pb-10 sm:pt-36 sm:pb-24">
           <div className="absolute inset-0 grid-bg" />
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
-            <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-6 lg:gap-10 items-center">
+            <motion.div className="text-center lg:text-left" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .6 }}>
               <Label>Digital agency · Bahawalpur</Label>
-              <h1 className="text-4xl sm:text-6xl leading-[1.05]">
+              <h1 className="text-[2.6rem] sm:text-6xl leading-[1.05]">
                 Your business,<br /><span className="text-[#d2c1b7]">built online.</span>
               </h1>
-              <p className="mt-6 text-white/65 text-base sm:text-lg max-w-lg leading-relaxed">
+              <p className="mt-6 text-white/65 text-base sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed">
                 Website, mobile app, design and social media. One team, simple prices, and support that lasts.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-8 flex flex-wrap gap-3 justify-center lg:justify-start">
                 <a href={waLink()} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#d2c1b7] text-[#0a1a26] font-semibold hover:bg-white transition-colors"><FaWhatsapp /> Start on WhatsApp</a>
                 <Link href="/pricing" className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-white/25 text-white font-medium hover:bg-white/10 transition-colors">See pricing <FaArrowRight size={12} /></Link>
               </div>
