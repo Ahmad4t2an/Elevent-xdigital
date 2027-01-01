@@ -14,7 +14,7 @@ export default function Footer() {
         <div>
           <h4 className="text-white font-semibold mb-4 text-sm">Pages</h4>
           <ul className="space-y-2 text-sm">
-            {[["Services", "/services"], ["Pricing", "/pricing"], ["Portfolio", "/portfolio"], ["About", "/about"], ["Contact", "/contact"]].map(([n, p]) => (
+            {[["Services", "/services"], ["Pricing", "/pricing"], ["About", "/about"], ["Contact", "/contact"]].map(([n, p]) => (
               <li key={p}><Link href={p} className="hover:text-[#d2c1b7]">{n}</Link></li>))}
           </ul>
         </div>

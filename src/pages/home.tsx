@@ -1,44 +1,39 @@
 import { Link } from "wouter";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Hero3D, { DESK, MOB } from "@/components/Hero3D";
+import { IMac, IPhone } from "@/components/Devices";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Label, Tilt } from "@/components/Ui";
 import { ICONS } from "@/components/icons";
-import { SERVICES, PLANS, PROCESS, waLink } from "@/data/site";
+import { SERVICES, BUNDLES, PROCESS, waLink } from "@/data/site";
 import { FaArrowRight, FaWhatsapp, FaCheck } from "react-icons/fa";
 
-function Hero3D() {
-  const mx = useMotionValue(0), my = useMotionValue(0);
-  const ry = useSpring(useTransform(mx, [-.5, .5], [-18, 18]), { stiffness: 80, damping: 16 });
-  const rx = useSpring(useTransform(my, [-.5, .5], [12, -12]), { stiffness: 80, damping: 16 });
+function ScrollDevices() {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const ry = useTransform(scrollYProgress, [0, .5, 1], [38, 0, -38]);
+  const rx = useTransform(scrollYProgress, [0, .5, 1], [14, 4, 14]);
+  const y = useTransform(scrollYProgress, [0, 1], [50, -50]);
   return (
-    <div className="scene3d relative h-[380px] sm:h-[480px] w-full"
-      onMouseMove={e => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - .5); my.set((e.clientY - r.top) / r.height - .5); }}
-      onMouseLeave={() => { mx.set(0); my.set(0); }}>
-      <div className="absolute inset-0 m-auto w-72 h-72 rounded-full bg-[#446882]/40 blur-3xl" />
-      <motion.div className="preserve3d absolute inset-0 flex items-center justify-center" style={{ rotateX: rx, rotateY: ry, rotateZ: -3 }}>
-        {/* browser window */}
-        <div className="preserve3d absolute w-[78%] max-w-[430px] rounded-2xl glass shadow-2xl p-3" style={{ transform: "translateZ(0) translateX(-6%)" }}>
-          <div className="flex gap-1.5 mb-3"><i className="w-2.5 h-2.5 rounded-full bg-[#d2c1b7]/80" /><i className="w-2.5 h-2.5 rounded-full bg-[#446882]" /><i className="w-2.5 h-2.5 rounded-full bg-white/30" /></div>
-          <div className="h-24 sm:h-32 rounded-xl bg-gradient-to-br from-[#234c6a] to-[#1c3c53] p-4">
-            <div className="h-3 w-2/3 rounded bg-[#d2c1b7]" /><div className="h-2 w-1/2 rounded bg-white/30 mt-3" /><div className="h-6 w-20 rounded-full bg-[#d2c1b7] mt-4" />
-          </div>
-          <div className="grid grid-cols-3 gap-2 mt-3">{[0, 1, 2].map(i => <div key={i} className="h-14 sm:h-20 rounded-lg bg-white/10" />)}</div>
+    <section className="py-20 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <Label>Website + Mobile App</Label>
+          <h2 className="text-3xl sm:text-4xl leading-tight">One website.<br /><span className="text-[#d2c1b7]">One app in your customer's pocket.</span></h2>
+          <p className="mt-5 text-white/65 max-w-md leading-relaxed">We build your website and connect a mobile app to it. Changes you make show up in both. Lifetime app access and website revisions are included.</p>
+          <p className="mt-6 text-3xl font-extrabold">Rs. 50,000 <span className="text-sm font-normal text-white/50">final price</span></p>
+          <Link href="/pricing" className="mt-6 inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#d2c1b7] text-[#0a1a26] font-semibold hover:bg-white transition-colors">See all prices <FaArrowRight size={12} /></Link>
         </div>
-        {/* phone */}
-        <div className="preserve3d float-a absolute w-[34%] max-w-[150px] aspect-[9/18] rounded-[1.6rem] border-2 border-[#d2c1b7]/50 bg-[#0a1a26] shadow-2xl p-2" style={{ right: "12%", bottom: "6%" }}>
-          <div className="w-full h-full rounded-[1.2rem] bg-gradient-to-b from-[#234c6a] to-[#0f2333] p-2.5">
-            <div className="h-1.5 w-8 mx-auto rounded bg-white/30 mb-3" />
-            <div className="h-10 rounded-lg bg-[#d2c1b7]/90" />
-            <div className="mt-2 space-y-1.5">{[0, 1, 2, 3].map(i => <div key={i} className="h-5 rounded bg-white/10" />)}</div>
-          </div>
+        <div ref={ref} className="scene3d relative max-w-[560px] w-full mx-auto aspect-[1/.9]">
+          <motion.div className="preserve3d absolute inset-0" style={{ rotateY: ry, rotateX: rx, y }}>
+            <div className="preserve3d absolute left-0 top-[6%] w-[80%]" style={{ transform: "translateZ(0)" }}><IMac images={DESK} /></div>
+            <div className="preserve3d absolute right-[5%] bottom-[2%] w-[24%]" style={{ transform: "translateZ(90px)" }}><IPhone images={MOB} /></div>
+          </motion.div>
         </div>
-        {/* floating chips */}
-        {[["Web", "8%", "8%", "float-b"], ["App", "74%", "2%", "float-a"], ["Design", "2%", "70%", "float-a"], ["Growth", "62%", "84%", "float-b"]].map(([t, l, tp, c]) => (
-          <div key={t} className={`preserve3d ${c} absolute px-4 py-2 rounded-full bg-[#d2c1b7] text-[#0a1a26] text-xs font-bold shadow-xl`} style={{ left: l, top: tp }}>{t}</div>
-        ))}
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 }
 
@@ -67,6 +62,8 @@ export default function Home() {
             <Hero3D />
           </div>
         </section>
+
+        <ScrollDevices />
 
         {/* SERVICES (white) */}
         <section className="bg-white text-[#0a1a26] py-20">
@@ -107,22 +104,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* PLANS PREVIEW (white) */}
+        {/* BUNDLES (white) */}
         <section className="bg-[#f3ede9] text-[#0a1a26] py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6">
             <div className="text-center max-w-2xl mx-auto mb-12">
-              <Label dark>Care plans</Label>
-              <h2 className="text-3xl sm:text-4xl">Pay once. Stay covered.</h2>
-              <p className="mt-3 text-[#446882]">Hosting, domain, updates and support for 2 years, 5 years or for life.</p>
+              <Label dark>Simple pricing</Label>
+              <h2 className="text-3xl sm:text-4xl">Three packages. Fixed prices.</h2>
             </div>
-            <div className="grid md:grid-cols-3 gap-5">
-              {PLANS.map(p => (
-                <Tilt key={p.id} max={6}>
-                  <div className={`relative rounded-2xl p-7 h-full ${p.badge ? "bg-[#1c3c53] text-white shadow-2xl" : "bg-white border border-[#1c3c53]/10 shadow-lg"}`}>
-                    {p.badge && <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-[#d2c1b7] text-[#0a1a26] text-xs font-bold">{p.badge}</span>}
+            <div className="grid md:grid-cols-3 gap-5 items-stretch">
+              {BUNDLES.map(p => (
+                <Tilt key={p.id} max={5}>
+                  <div className={`relative rounded-2xl p-7 h-full ${p.tag ? "bg-[#1c3c53] text-white shadow-2xl md:-my-3" : "bg-white border border-[#1c3c53]/10 shadow-lg"}`}>
+                    {p.tag && <span className="absolute -top-3 left-7 px-3 py-1 rounded-full bg-[#d2c1b7] text-[#0a1a26] text-xs font-bold">{p.tag}</span>}
                     <h3 className="text-xl">{p.name}</h3>
-                    <p className={`text-sm ${p.badge ? "text-white/60" : "text-[#446882]"}`}>{p.term}</p>
-                    <p className="mt-5 text-3xl font-extrabold">{p.price}<span className="text-sm font-normal opacity-60"> {p.per}</span></p>
+                    <p className="mt-4 text-3xl font-extrabold">{p.price}</p>
+                    <p className={`text-xs mt-1 ${p.tag ? "text-white/55" : "text-[#446882]"}`}>{p.note}</p>
                     <ul className="mt-5 space-y-2 text-sm">{p.items.map(t => <li key={t} className="flex gap-2"><FaCheck className="mt-1 text-[#446882] shrink-0" size={11} />{t}</li>)}</ul>
                   </div>
                 </Tilt>))}
